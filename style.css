@@ -1,0 +1,113 @@
+/* Custom Fonts or Global Overrides */
+body {
+    letter-spacing: -0.02em;
+    background-image: url('https://ictechnology.com.au/wp-content/uploads/2024/05/Why-Every-Business-in-Australia-Needs-a-Cyber-Security-Policy-ICTechnology.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 5, 5, 0.85);
+    z-index: -1;
+}
+
+/* put component‑level rules in a layer so @apply is valid */
+
+    /* animation helpers */
+    .fade-in-up {
+        animation: fadeInUp 0.6s forwards;
+    }
+
+    .pulse-slow {
+        animation: pulse 2s infinite;
+    }
+
+    .typewriter {
+        display: inline-block;
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 2px solid currentColor;
+        animation: typing 2.5s steps(30) forwards,
+                   blink 0.75s step-end infinite;
+    }
+
+    .nav-link {
+        position: relative;
+    }
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: currentColor;
+        transition: width .3s;
+    }
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: none; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent; }
+    50% { border-color: currentColor; }
+}
+
+/* Anomaly Widget Animation */
+.anomaly-widget {
+    width: 120px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    position: relative;
+    padding: 8px;
+}
+
+/* Decorative Wave Animation */
+@keyframes pulseHeight {
+    0%, 100% { height: 20%; }
+    50% { height: 80%; }
+}
+
+.bar {
+    width: 4px;
+    background: #ff3b3b;
+    margin-right: 2px;
+    display: inline-block;
+    animation: pulseHeight 1.5s infinite ease-in-out;
+}
+
+/* Grid Card Hover Effects */
+.step-card {
+    opacity: 0;             /* start hidden, revealed by JS */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.step-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.02);
+}
